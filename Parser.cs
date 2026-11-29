@@ -260,7 +260,25 @@ namespace Ck
             //mark the node as a literal if it's a number or a string
             if (match(TokenType.LIVE)) return new Literal(true);
             if (match(TokenType.MUTE)) return new Literal(false);
-            if (match(TokenType.REST)) return new Literal(null);
+            
+            //detect if a double was entered
+            if (match(TokenType.BEAT, TokenType.LYRIC))
+            {
+                Token lit = previous();
+
+                // If a number is immediately followed by a '.', report the instructor's error!
+                if (lit.Type == TokenType.BEAT && match(TokenType.DOT))
+                {
+                    string afterDot = check(TokenType.BEAT) ? advance().Lexeme : "";
+                    string combined = lit.Lexeme + afterDot;
+                    string suggestion = afterDot.Length > 0 ? $"Did you mean {combined} or {lit.Lexeme}?" : "";
+                    Errors.ReportStaticError(lit.Line, $"Decimals are not supported in SoundWave. {suggestion}".Trim());
+                }
+
+                return new Literal(lit.Literal);
+            }
+
+
             if (match(TokenType.BEAT, TokenType.LYRIC))
             {
                 return new Literal(previous().Literal);

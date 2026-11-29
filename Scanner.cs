@@ -30,7 +30,11 @@ namespace Ck
             { "rest", TokenType.REST },     // nil
             { "chord", TokenType.CHORD },   // and
             { "solo", TokenType.SOLO },      // or
-            {"release", TokenType.RELEASE}  //return
+            {"release", TokenType.RELEASE},  //return
+            { "if", TokenType.IF },         // if
+            { "else", TokenType.ELSE },     // else
+            { "while", TokenType.WHILE },   // while
+            { "for", TokenType.FOR }        // for
         };
 
         // for creating an object Scanner

@@ -142,4 +142,58 @@ namespace Ck
         }
     }
 
+    // FINE SHIFT
+    // shift a note strong OR MIDI int up or down by individual semitone (think a piano key)
+    // returned result in SAME format
+    public class TransposeFunction : ICallable
+    {
+        public int ParamsCount() => 2; // transpose(noteOrMidi, semitones)
+
+        public object? Call(Evaluator evaluator, List<object?> args)
+        {
+            // validate the 2nd argument (how many semitones to shift (accepts negative))
+            if (args[1] is not int semitones)
+            {
+                throw new NativeError("transpose() expects an integer for semitones.");
+            }
+
+            // convert the 1st argument into a MIDI int
+            int midi = NoteHelper.ParseNoteOrMidi(args[0], "transpose");
+
+            // add semitones and verify the result is still within 0-127
+            return NoteHelper.ValidateMidi(midi + semitones);
+        }
+    }
+
+    // COARSE SHIFT
+    // logic is like transpose, except shifts by a full octave
+    // also safely ignores 'rest' (null) so silent tracks don't throw errors.
+    public class OctaveFunction : ICallable
+    {
+        public int ParamsCount() => 2; // octave(noteOrMidiOrRest, octaveShift)
+
+        public object? Call(Evaluator evaluator, List<object?> args)
+        {
+            // validate the 2nd argument (how many octaves to shift)
+            if (args[1] is not int shift)
+            {
+                throw new NativeError("octave() expects an integer for the octave shift.");
+            }
+
+            // check if the 1st argument is 'rest' (null), keep it as 'rest'
+            if (args is null)
+            {
+                return null;
+            }
+
+            // convert the 1st argument into a MIDI int
+            int midi = NoteHelper.ParseNoteOrMidi(args, "octave");
+
+            // add (shift * 12) semitones and verify the result is still within 0-127
+            return NoteHelper.ValidateMidi(midi + (shift * 12));
+        }
+    }
+
+
+
 }

@@ -22,6 +22,8 @@ namespace Ck
             Globals.define("playNote", new PlayNote());
             Globals.define("note", new NoteFunction());
             Globals.define("midi", new MidiFunction());
+            Globals.define("transpose", new TransposeFunction());
+            Globals.define("octave", new OctaveFunction());
         }
 
         private object? evalCall(Call expr)

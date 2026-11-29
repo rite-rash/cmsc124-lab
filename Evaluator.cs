@@ -195,6 +195,9 @@ namespace Ck
             case BlockStatement bs:
                 executeBlock(bs.Statements, new Environment(_environment));
                 break;
+            case WhileStatement ws:
+                while (isTruthy(evaluate(ws.Condition))) run(ws.Body);
+                break;
             default:
                 throw new InvalidOperationException("Evaluator: Detected unknown type of statement " + statement?.GetType().Name);
         }

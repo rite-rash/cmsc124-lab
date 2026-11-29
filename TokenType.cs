@@ -46,6 +46,8 @@ public enum TokenType
     WHILE,      //while
     FOR,        //for
 
+    RELEASE,    //return
+
     EOF //end
 
 }

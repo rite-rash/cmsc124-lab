@@ -156,6 +156,32 @@ namespace Ck
         public Statement Body { get; }
         public WhileStatement(Node c, Statement b) { Condition = c; Body = b; }
     }
+
+    public class AlbumStatement : Statement
+    {
+        public Token Name { get; }
+        public List<Token> Params { get; }
+        public List<Statement> Body { get; }
+
+        public AlbumStatement(Token name, List<Token> parameters, List<Statement> body)
+        {
+            Name = name;
+            Params = parameters;
+            Body = body;
+        }
+    }
+
+    public class ReleaseStatement : Statement
+    {
+        public Token Keyword { get; }
+        public Node? Value { get; }
+
+        public ReleaseStatement(Token keyword, Node? value)
+        {
+            Keyword = keyword;
+            Value = value;
+        }
+    }
     
 }
 

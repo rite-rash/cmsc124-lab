@@ -198,6 +198,19 @@ namespace Ck
             case WhileStatement ws:
                 while (isTruthy(evaluate(ws.Condition))) run(ws.Body);
                 break;
+            case AlbumStatement als:
+            {
+                // captures current environment for lexical closures
+                AlbumFunction function = new AlbumFunction(als, _environment);
+                _environment.define(als.Name, function);
+                break;
+            }
+            case ReleaseStatement rs:
+            {
+                object? value = rs.Value == null ? null : evaluate(rs.Value);
+                throw new ReleaseException(value);
+            }
+
             default:
                 throw new InvalidOperationException("Evaluator: Detected unknown type of statement " + statement?.GetType().Name);
         }

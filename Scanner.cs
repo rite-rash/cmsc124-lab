@@ -29,7 +29,8 @@ namespace Ck
             { "mute", TokenType.MUTE },     // false
             { "rest", TokenType.REST },     // nil
             { "chord", TokenType.CHORD },   // and
-            { "solo", TokenType.SOLO }      // or
+            { "solo", TokenType.SOLO },      // or
+            {"release", TokenType.RELEASE}  //return
         };
 
         // for creating an object Scanner

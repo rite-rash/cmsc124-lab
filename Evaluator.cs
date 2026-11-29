@@ -21,7 +21,7 @@ namespace Ck
             _environment = Globals;
             Globals.define("playNote", new PlayNote());
             Globals.define("note", new NoteFunction());
-
+            Globals.define("midi", new MidiFunction());
         }
 
         private object? evalCall(Call expr)

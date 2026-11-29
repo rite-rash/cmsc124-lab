@@ -32,9 +32,33 @@ namespace Ck
 
         private static void PlayFile(string filePath)
         {
-            //object that holds instruc for launching an external  program
-            ProcessStartInfo startInfo = new ProcessStartInfo();
+            //configs for playing note inn bg without flashing any terminal window every note since ProcessStartInfo defaults ti that
+            var startInfo = new ProcessStartInfo
+            {
+                UseShellExecute = false,//start the CLI player directly instead of opening a GUI media app
+                CreateNoWindow = true //for running command without visibly opening terminal win
+            };
 
+            // pick the builtin CLI audio player for corr OS which is tool for hat takes file path in the terminal and outputs
+            // sound directly to audio drive
+            if (OperatingSystem.IsWindows())
+            {
+                startInfo.FileName = "powershell"; //tool to use
+                startInfo.Arguments = $"-c (New-Object Media.SoundPlayer '{filePath}').PlaySync()"; //file to play
+            }
+            else if (OperatingSystem.IsMacOS())
+            {
+                startInfo.FileName = "afplay";
+                startInfo.Arguments = $"\"{filePath}\"";
+            }
+            else if (OperatingSystem.IsLinux())
+            {
+                startInfo.FileName = "aplay";
+                startInfo.Arguments = $"\"{filePath}\"";
+            }
+            //wait the note finishes before playing next one ince Process.Start runs asynchronously by default
+            using var process = Process.Start(startInfo);
+            process?.WaitForExit();
         }
 
 

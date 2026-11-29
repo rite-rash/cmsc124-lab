@@ -7,6 +7,7 @@ namespace Ck
         //the values dictionary is the local scope, and the enclosing is the outer scope
         private readonly Dictionary<string, object?> values = new();
         private readonly Environment? enclosing;
+        
 
         public Environment(Environment? enclosing = null)
         {
@@ -25,6 +26,12 @@ namespace Ck
             if (values.ContainsKey(name.Lexeme))
                 throw new RuntimeError(name, $"Already a variable named '{name.Lexeme}' in this scope.");
             values[name.Lexeme] = value;
+        }
+
+        //
+        public void defineNative(string name, object value)
+        {
+            values[name] = value;
         }
 
         public void assign(Token name, object? value)

@@ -260,6 +260,7 @@ namespace Ck
             //mark the node as a literal if it's a number or a string
             if (match(TokenType.LIVE)) return new Literal(true);
             if (match(TokenType.MUTE)) return new Literal(false);
+            if (match(TokenType.REST)) return new Literal(null);
             
             //detect if a double was entered
             if (match(TokenType.BEAT, TokenType.LYRIC))

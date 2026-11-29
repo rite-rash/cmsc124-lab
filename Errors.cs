@@ -12,7 +12,7 @@ namespace Ck
         public static void ReportStaticError(int line, string message)
         {
             HadStaticError = true;
-            Console.Error.WriteLine($"[line {line}] Error: {message}");
+            Console.Error.WriteLine($"[line {line}] Syntax Error: {message}");
         }
 
         public static bool HadRuntimeError { get; private set; } = false;

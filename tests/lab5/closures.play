@@ -1,0 +1,16 @@
+album makeCounter() {
+    track count = 0;
+    album increment() {
+        count = count + 1;
+        release count;
+    }
+    release increment;
+}
+
+track counter = makeCounter();
+stream(counter()); // expect: 1
+stream(counter()); // expect: 2
+stream(counter()); // expect: 3
+
+track other = makeCounter();
+stream(other());   // expect: 1

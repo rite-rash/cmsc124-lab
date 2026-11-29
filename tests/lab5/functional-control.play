@@ -1,0 +1,15 @@
+album sum(n) {
+    if (n == 0) {
+        release 0;
+    }
+    release n + sum(n - 1);
+}
+
+stream(sum(0)); // expect: 0
+stream(sum(4)); // expect: 10
+
+if (mute) {
+    stream(99);
+} else {
+    stream(7);  // expect: 7
+}

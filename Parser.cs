@@ -90,6 +90,8 @@ namespace Ck
                     case TokenType.LEFT_BRACE:
                     case TokenType.RIGHT_BRACE:
                     case TokenType.WHILE:
+                    case TokenType.ALBUM:
+                    case TokenType.RELEASE:
                         return;
                 }
                 advance();
@@ -261,12 +263,12 @@ namespace Ck
             if (match(TokenType.LIVE)) return new Literal(true);
             if (match(TokenType.MUTE)) return new Literal(false);
             if (match(TokenType.REST)) return new Literal(null);
+            
+
             if (match(TokenType.BEAT, TokenType.LYRIC))
             {
                 return new Literal(previous().Literal);
             }
-
-
 
             //makes x a variable if it matches a label token,
             //then creates a new variable node with same label
@@ -289,17 +291,18 @@ namespace Ck
         // -------- STATEMENT RULES --------
         private Statement? declaration()
         {
-            try
-            {
-                if (match(TokenType.TRACK)) return varDeclaration();
-                return statement();
-            }
-            catch (Exception)
-            {
-                synchronize();
-                return null;
-            }
+                try
+                {
+                    if (match(TokenType.ALBUM)) return albumDeclaration();
+                    if (match(TokenType.TRACK)) return varDeclaration();
+                    return statement();
+                }
+        catch (Exception)
+        {
+            synchronize();
+            return null;
         }
+}
 
         private Statement varDeclaration()
         {
@@ -319,6 +322,7 @@ namespace Ck
                 return ifStatement();
             }
 
+            // for loops
             if (match(TokenType.WHILE)) return whileStatement();
             if (match(TokenType.FOR)) return forStatement();
 
@@ -330,8 +334,22 @@ namespace Ck
                 return new StreamStatement(value);
             }
 
+            if (match(TokenType.RELEASE))
+            {
+                Token keyword = previous();
+                Node? value = null;
+                if (!check(TokenType.SEMICOLON))
+                {
+                    value = expression();
+                }
+                consume(TokenType.SEMICOLON, "Expected ';' after release value.");
+                return new ReleaseStatement(keyword, value);
+            }
+
             if (match(TokenType.LEFT_BRACE)) return block();
             return expressionStatement();
+
+
         }
 
         //different types of statements, like print, expression, block, if, while
@@ -428,6 +446,56 @@ namespace Ck
             }
             finally { scopes.RemoveAt(scopes.Count - 1); }
         }
+
+        private Statement albumDeclaration()
+        {
+            Token name = consume(TokenType.LABEL, "Expected album name.");
+            declare(name); // register album name in the current scope
+
+            consume(TokenType.LEFT_PAREN, "Expected '(' after album name.");
+            List<Token> parameters = new List<Token>();
+
+            if (!check(TokenType.RIGHT_PAREN))
+            {
+                do
+                {
+                    if (parameters.Count >= 255)
+                    {
+                        Errors.ReportStaticError(peek().Line, "Can't have more than 255 parameters.");
+                    }
+                    parameters.Add(consume(TokenType.LABEL, "Expected parameter name."));
+                }
+                while (match(TokenType.COMMA));
+            }
+            consume(TokenType.RIGHT_PAREN, "Expected ')' after parameters.");
+
+            consume(TokenType.LEFT_BRACE, "Expected '{' before album body.");
+
+            // parse the body inside a new scope containing the parameter names
+            var body = new List<Statement>();
+            scopes.Add(new HashSet<string>());
+            try
+            {
+                foreach (Token param in parameters)
+                {
+                    declare(param);
+                }
+
+                while (!check(TokenType.RIGHT_BRACE) && !atEnd())
+                {
+                    var d = declaration();
+                    if (d != null) body.Add(d);
+                }
+                consume(TokenType.RIGHT_BRACE, "Expected '}' after album body.");
+            }
+            finally
+            {
+                scopes.RemoveAt(scopes.Count - 1);
+            }
+
+            return new AlbumStatement(name, parameters, body);
+        }
+
 
 
 // -------- SCOPE MANAGEMENT --------

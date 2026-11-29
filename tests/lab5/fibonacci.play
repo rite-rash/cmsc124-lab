@@ -1,0 +1,8 @@
+album fibonacci(n) {
+    if (n <= 1) {
+        release n;
+    }
+    release fibonacci(n - 2) + fibonacci(n - 1);
+}
+
+stream(fibonacci(10)); // expect: 55

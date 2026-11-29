@@ -11,6 +11,8 @@ public enum TokenType
     LEFT_PAREN, RIGHT_PAREN, LEFT_BRACE, RIGHT_BRACE, SEMICOLON,
     MIX, MINUS, STAR, SLASH, EQUAL, BANG, LESS, GREATER, COLON,
 
+    DOT,
+
 
     COMMA, // for separating args
 
@@ -43,6 +45,8 @@ public enum TokenType
 
     WHILE,      //while
     FOR,        //for
+
+    RELEASE,    //return
 
     EOF //end
 

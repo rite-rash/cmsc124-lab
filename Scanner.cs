@@ -29,7 +29,12 @@ namespace Ck
             { "mute", TokenType.MUTE },     // false
             { "rest", TokenType.REST },     // nil
             { "chord", TokenType.CHORD },   // and
-            { "solo", TokenType.SOLO }      // or
+            { "solo", TokenType.SOLO },      // or
+            {"release", TokenType.RELEASE},  //return
+            { "if", TokenType.IF },         // if
+            { "else", TokenType.ELSE },     // else
+            { "while", TokenType.WHILE },   // while
+            { "for", TokenType.FOR }        // for
         };
 
         // for creating an object Scanner
@@ -111,21 +116,33 @@ namespace Ck
                 advance();
             }
 
+            string intPart = _source.Substring(start, current - start);
+
+            // catch decimals like 3.14 right here before scanToken() hits '.'
             if (peek() == '.' && isDigit(peekNext()))
             {
-                advance(); // consume .
-                //consume next digits
+                advance(); // consume '.'
+
+                int deciStart = current;
+
                 while (isDigit(peek()))
                 {
                     advance();
                 }
+
+                // 3.14
+                //   ^GET THIS PART
+                string deciPart = _source.Substring(deciStart, current - deciStart);
+
+                double fullDecimal = double.Parse(intPart + "." + deciPart);
+                // round the wholenumber
+                int rounded = (int)Math.Round(fullDecimal, MidpointRounding.AwayFromZero);
+                Errors.ReportStaticError(line, $"Decimals are not supported in SoundWave. Did you mean {intPart}{deciPart} or {rounded}?");
+                return;
             }
 
-            string numberText = _source.Substring(start, current - start);
-            double value = double.Parse(numberText);
-
+            int value = int.Parse(intPart);
             addToken(TokenType.BEAT, value);
-
         }
         private bool isAlphaNumeric(char c) {
             return (isAlpha(c)) || isDigit(c);
@@ -263,7 +280,9 @@ namespace Ck
 
 
                 default:
-                    if (isDigit(c)) { numericLiteral(); }
+                    if (isDigit(c)) {
+                        numericLiteral(); 
+                    }
                     else if (isAlpha(c)) { label(); }
                     else { Errors.ReportStaticError(line, $"Unexpected character '{c}'."); }
                     break;

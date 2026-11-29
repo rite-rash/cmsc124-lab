@@ -1,0 +1,10 @@
+album sideEffect() {
+    stream("evaluated");
+    release live;
+}
+
+mute chord sideEffect();    // right side must not run
+stream("done");             // expect: done
+
+stream(mute chord (1 / 0)); // expect: mute
+stream(live solo (1 / 0));  // expect: live

@@ -1,0 +1,12 @@
+track i = 0;
+while (i < 3) {
+    stream(i);          // expect: 0
+                        // expect: 1
+                        // expect: 2
+    i = i + 1;
+}
+
+for (track j = 0; j < 2; j = j + 1) {
+    stream(note(60 + j)); // expect: C4
+                          // expect: C#4
+}

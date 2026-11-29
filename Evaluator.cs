@@ -36,7 +36,7 @@ namespace Ck
                 args.Add(evaluate(argument));
             }
             //Cast as ICallable
-            //if so it means it's native otherwise could be double, string, null then just return null
+            //if so it means it's native otherwise could be int, string, null then just return null
             ICallable? function = callee as ICallable;
             if (function == null)
             {
@@ -68,9 +68,9 @@ namespace Ck
 
         private bool isEqual(object? a, object? b)
         {
-            if (a is double d && b is string s)
-                return double.TryParse(s, out var n) && d == n; // tries to parse string to number and compares it
-            if (a is string && b is double)
+            if (a is int d && b is string s)
+                return int.TryParse(s, out var n) && d == n; // tries to parse string to number and compares it
+            if (a is string && b is int)
                 return isEqual(b, a);
             return Equals(a, b);
         }
@@ -121,19 +121,19 @@ namespace Ck
             switch (op.Type)
             {
                 case TokenType.MIX:
-                    if (left is double && right is double) return (double)left! + (double)right!;
+                    if (left is int && right is int) return (int)left! + (int)right!;
                     if (left is string || right is string) return stringify(left) + stringify(right);
                     throw new RuntimeError(op, "Operands must be two numbers, or at least one string.");
-                case TokenType.MINUS: checkNumberOperands(op, left, right); return (double)left! - (double)right!;
-                case TokenType.STAR: checkNumberOperands(op, left, right); return (double)left! * (double)right!;
+                case TokenType.MINUS: checkNumberOperands(op, left, right); return (int)left! - (int)right!;
+                case TokenType.STAR: checkNumberOperands(op, left, right); return (int)left! * (int)right!;
                 case TokenType.SLASH:
                     checkNumberOperands(op, left, right);
-                    if ((double)right! == 0) throw new RuntimeError(op, "Division by zero.");
-                    return (double)left! / (double)right!;
-                case TokenType.GREATER: checkNumberOperands(op, left, right); return (double)left! > (double)right!;
-                case TokenType.GREATER_EQUAL: checkNumberOperands(op, left, right); return (double)left! >= (double)right!;
-                case TokenType.LESS: checkNumberOperands(op, left, right); return (double)left! < (double)right!;
-                case TokenType.LESS_EQUAL: checkNumberOperands(op, left, right); return (double)left! <= (double)right!;
+                    if ((int)right! == 0) throw new RuntimeError(op, "Division by zero.");
+                    return (int)left! / (int)right!;
+                case TokenType.GREATER: checkNumberOperands(op, left, right); return (int)left! > (int)right!;
+                case TokenType.GREATER_EQUAL: checkNumberOperands(op, left, right); return (int)left! >= (int)right!;
+                case TokenType.LESS: checkNumberOperands(op, left, right); return (int)left! < (int)right!;
+                case TokenType.LESS_EQUAL: checkNumberOperands(op, left, right); return (int)left! <= (int)right!;
                 case TokenType.EQUAL_EQUAL: return isEqual(left, right);
                 case TokenType.CHECK_IF: return !isEqual(left, right);
             }
@@ -146,7 +146,7 @@ namespace Ck
             switch (u.Operator.Type)
             {
                 case TokenType.MINUS:
-                    if (right is double d) return -d;
+                    if (right is int d) return -d;
                     throw new RuntimeError(u.Operator, "Operand must be a number.");
                 case TokenType.BANG:
                     return !isTruthy(right); //negate
@@ -156,7 +156,7 @@ namespace Ck
 
         private void checkNumberOperands(Token op, object? left, object? right)
         {
-            if (left is double && right is double) return;
+            if (left is int && right is int) return;
             throw new RuntimeError(op, "Operands must be numbers.");
         }
 
@@ -241,16 +241,7 @@ namespace Ck
         {
             if (v == null) return "rest";
             if (v is bool b) return b ? "live" : "mute";
-            if (v is double d)
-            {
-                double r = Math.Round(d, MidpointRounding.AwayFromZero);
-                v = r;
-                if (r == 0) {
-                    v = 0;
-                }
-
-            }
-            return v.ToString() ?? "";     // strings print without quotes
+            return v.ToString() ?? "";     // strings print without quotes, removed double conversion
         }
     }
     

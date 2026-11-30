@@ -20,6 +20,7 @@ namespace Ck
         {
             _environment = Globals;
             Globals.define("playNote", new PlayNote());
+            Globals.define("playSequence", new PlaySequence());
             Globals.define("note", new NoteFunction());
             Globals.define("midi", new MidiFunction());
             Globals.define("transpose", new TransposeFunction());
@@ -52,8 +53,18 @@ namespace Ck
                     $"Expected {function.ParamsCount()} arguments but got {args.Count}."
                 );
             }
-            //run func and return result
-            return function.Call(this, args);
+
+            //run func and return result- hanlde NativeError into RuntimeError so line numbers are reported
+            try
+            {
+                return function.Call(this, args);
+            }
+            catch (NativeError e)
+            {
+                //since funcs calls are not symbols that can be attached on call nodes and given all func calls have closing paren
+                //use that to detect line for reporting errorz
+                throw new RuntimeError(expr.Paren, e.Message);
+            }
         }
 
 
@@ -94,6 +105,15 @@ namespace Ck
                         _environment.assign(a.Name, value);
                         return value;
                     }
+                case ArrayExpr arr:
+                {
+                    var list = new List<object?>();
+                    foreach (var element in arr.Elements)
+                    {
+                        list.Add(evaluate(element));
+                    }
+                    return list;
+                }
                 default: throw new InvalidOperationException("Evaluator: unknown node " + node?.GetType().Name);
             }
         }
@@ -259,6 +279,17 @@ namespace Ck
         {
             if (v == null) return "rest";
             if (v is bool b) return b ? "live" : "mute";
+            if (v is List<object?> list)
+            {
+                var parts = new List<string>(); //temp list for string ver of each element
+                foreach (var item in list) //call stringify to each time
+                {
+                    parts.Add(stringify(item));
+                }
+                return "[" + string.Join(", ", parts) + "]";
+            }
+
+
             return v.ToString() ?? "";     // strings print without quotes, removed double conversion
         }
     }

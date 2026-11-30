@@ -21,8 +21,10 @@ namespace Ck
                     return Build(u.Operator.Lexeme, u.Right);
                 case Binary b:
                     return Build(b.Operator.Lexeme, b.Left, b.Right);
-                case Variable v: 
+                case Variable v:
                     return v.Name.Lexeme;
+                case ArrayExpr a:
+                    return Build("array", a.Elements.ToArray());
                 default:
                     throw new InvalidOperationException(
                         "AstPrinter: unknown node " + node?.GetType().Name);

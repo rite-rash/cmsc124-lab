@@ -199,6 +199,8 @@ namespace Ck
                 case '*': addToken(TokenType.STAR); break;
                 case ':': addToken(TokenType.COLON); break; 
                 case ',': addToken(TokenType.COMMA); break;
+                case '[': addToken(TokenType.LEFT_BRACKET); break;
+                case ']': addToken(TokenType.RIGHT_BRACKET); break;
 
                 case '"':
                     stringLiteral();

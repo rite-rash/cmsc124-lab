@@ -4,13 +4,26 @@
 
 namespace Ck
 {
+    public class ArrayExpr : Node
+    {
+        public List<Node> Elements { get; }
+
+        public ArrayExpr(List<Node> elements)
+        {
+            Elements = elements;
+        }
+    }
+
+
+
     public class Call : Node
     {
         public Node Callee { get; }
         public Token Paren { get; }
         public List<Node> Args { get; }
 
-        public Call(Node callee, Token paren, List<Node> args){
+        public Call(Node callee, Token paren, List<Node> args)
+        {
             Callee = callee;
             Paren = paren;
             Args = args;

@@ -104,6 +104,15 @@ namespace Ck
                         _environment.assign(a.Name, value);
                         return value;
                     }
+                case ArrayExpr arr:
+                {
+                    var list = new List<object?>();
+                    foreach (var element in arr.Elements)
+                    {
+                        list.Add(evaluate(element));
+                    }
+                    return list;
+                }
                 default: throw new InvalidOperationException("Evaluator: unknown node " + node?.GetType().Name);
             }
         }
@@ -269,6 +278,17 @@ namespace Ck
         {
             if (v == null) return "rest";
             if (v is bool b) return b ? "live" : "mute";
+            if (v is List<object?> list)
+            {
+                var parts = new List<string>(); //temp list for string ver of each element
+                foreach (var item in list) //call stringify to each time
+                {
+                    parts.Add(stringify(item));
+                }
+                return "[" + string.Join(", ", parts) + "]";
+            }
+
+
             return v.ToString() ?? "";     // strings print without quotes, removed double conversion
         }
     }

@@ -166,6 +166,7 @@ SOUNDWAVE value | Host representation |
 | string | `string` |
 | boolean (`live`, `mute`) | `bool` |
 | nil (`rest`) | `null` |
+| array (`[...]`) | `List<object?>` |
 
 
 ### Value printing
@@ -175,7 +176,7 @@ SOUNDWAVE value | Host representation |
 - **Nil** prints as `rest`.
 - **Booleans** print as `live` and `mute`.
 - **Strings** print without quotes: `"hi" + " there"` prints `hi there`.
- 
+- **Arrays** print in square brackets with comma-separated elements like `[C4, 64, rest])`
 
 ### Truthiness
 
@@ -213,7 +214,9 @@ truthy, including `0` and an empty string.
 
 | Name | Arguments | Returns | Notes |
 |---|---|---|---|
-| [name] | [count and types] | [type] | [caveats] |
+| `playNote` | `(noteOrMidi, seconds)` where `noteOrMidi` is string (e.g. `"C4"`), MIDI number (`0–127`), or `rest` (`null`), and duration is `int` in seconds | `rest` | Plays a single note for the given duration or pauses (`rest`) for the given duration; throws `NativeError` on invalid types or negative duration. |
+| `playSequence` | `(notesArray, seconds)` where `notesArray` is `List<object?>` (note strings, MIDI ints `0–127`, or `rest` / `null` rests) and duration is non-negative `int` in seconds | `rest` | Writes a temporary WAV (`ck_sequence.wav`) and plays each note or pauses (`rest`) for `seconds` on rests; throws `NativeError` on invalid types or negative duration. |
+```[cite: 1]
 
 
 ## Errors and diagnostics

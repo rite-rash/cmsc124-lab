@@ -20,6 +20,7 @@ namespace Ck
         {
             _environment = Globals;
             Globals.define("playNote", new PlayNote());
+            Globals.define("playSequence", new PlaySequence());
             Globals.define("note", new NoteFunction());
             Globals.define("midi", new MidiFunction());
             Globals.define("transpose", new TransposeFunction());

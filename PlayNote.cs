@@ -12,7 +12,26 @@ namespace Ck
         public int ParamsCount() => 2; // playNote(midi, seconds)
         public object? Call(Evaluator evaluator, List<object?> args)
         {
-            double midi = (double)args[0]; // num of key in piano
+            // validate duration arg to support int or double seconds
+            double duration;
+            if (args[1] is int dInt) //check if obj is int, if so create dInt and store there
+            {
+                duration = dInt;
+            }
+            else if (args[1] is double dDouble)
+            {
+                duration = dDouble;
+            }
+            else
+            {
+                throw new NativeError("playNote() expects a number for duration.");
+            }
+
+            if (duration<0)
+            {
+                throw new NativeError("playNote() duration cannot be negative.");
+            }
+
             double duration = (double)args[1];
 
             //get frequency using midi

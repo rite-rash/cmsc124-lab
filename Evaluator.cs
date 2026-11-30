@@ -52,8 +52,18 @@ namespace Ck
                     $"Expected {function.ParamsCount()} arguments but got {args.Count}."
                 );
             }
-            //run func and return result
-            return function.Call(this, args);
+
+            //run func and return result- hanlde NativeError into RuntimeError so line numbers are reported
+            try
+            {
+                return function.Call(this, args);
+            }
+            catch (NativeError e)
+            {
+                //since funcs calls are not symbols that can be attached on call nodes and given all func calls have closing paren
+                //use that to detect line for reporting errorz
+                throw new RuntimeError(expr.Paren, e.Message);
+            }
         }
 
 

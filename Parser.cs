@@ -282,6 +282,20 @@ namespace Ck
                 Node newExpression = new Grouping(exp);
                 return newExpression;
             }
+            if (match(TokenType.LEFT_BRACKET))
+            {
+                List<Node> elements = new List<Node>();
+                if (!check(TokenType.RIGHT_BRACKET))
+                {
+                    do
+                    {
+                        elements.Add(expression());
+                    }
+                    while (match(TokenType.COMMA));
+                }
+                consume(TokenType.RIGHT_BRACKET, "Expected ']' after array elements.");
+                return new ArrayExpr(elements);
+            }
 
             //if none matched
             Errors.ReportStaticError(peek().Line, "Expected expression.");

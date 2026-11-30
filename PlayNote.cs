@@ -10,15 +10,11 @@ namespace Ck
         public int ParamsCount() => 2; // playNote(noteOrMidi, seconds)
         public object? Call(Evaluator evaluator, List<object?> args)
         {
-            // validate duration arg to support int or double seconds
+            // validate duration arg to support int secs
             double durationSeconds;
             if (args[1] is int dInt) //check if obj is int, if so create dInt and store there
             {
                 durationSeconds = dInt;
-            }
-            else if (args[1] is double dDouble)
-            {
-                durationSeconds = dDouble;
             }
             else
             {

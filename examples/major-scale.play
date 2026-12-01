@@ -1,0 +1,42 @@
+// function test
+
+album majorScale(root) {
+    track n = midi(root);
+    track step = 0;
+
+    while (step <= 7) {
+        stream(note(n));
+        playNote(n, 1);
+
+        if (step == 2 solo step == 6) {
+            n = n + 1;      // half step(mi->fa, ti->do)
+        } else {
+            n = n + 2;      // whole step(jump over black keys in a piano so 2 steps)
+        }
+        step = step + 1;
+    }
+
+    release note(n - 2);    // Releases the top octave note (e.g., "C5" or "G5")
+}
+
+// Play C Major
+stream("--- C Major ---");  // expect: --- C Major ---
+majorScale("C4");           // expect: C4
+                            // expect: D4
+                            // expect: E4
+                            // expect: F4
+                            // expect: G4
+                            // expect: A4
+                            // expect: B4
+                            // expect: C5
+
+// Play G Major
+stream("--- G Major ---");  // expect: --- G Major ---
+majorScale("G4");           // expect: G4
+                            // expect: A4
+                            // expect: B4
+                            // expect: C5
+                            // expect: D5
+                            // expect: E5
+                            // expect: F#5
+                            // expect: G5

@@ -90,9 +90,15 @@ namespace Ck
             int semitoneIndex = Semitones[pitchPart];
 
             // check octavePart manually (supports optional leading '-' like "-1")
+            //handle for missing octave 
+            if (string.IsNullOrEmpty(octavePart))
+            {
+                throw new NativeError($"Missing octave number in note '{note}' (e.g., 'C4').");
+            }
+            //reject nonint octaves
             if (!IsValidInteger(octavePart))
             {
-                throw new NativeError($"Invalid octave number: '{octavePart}' in '{note}'.");
+                throw new NativeError($"Invalid octave '{octavePart}' in note '{note}'.");
             }
             int octave = int.Parse(octavePart);
 
@@ -184,11 +190,12 @@ namespace Ck
             }
 
             // check if the 1st argument is 'rest' (null), keep it as 'rest'
-            if (args is null)
+            if (args[0] is null)
             {
                 return null;
             }
 
+            // convert the 1st argument into a MIDI int
             int midi = NoteHelper.ParseNoteOrMidi(args[0], "octave");
 
             int result = NoteHelper.ValidateMidi(midi + (shift * 12));
@@ -196,7 +203,5 @@ namespace Ck
             return args[0] is string ? NoteHelper.MidiToNote(result) : result;
         }
     }
-
-
 
 }

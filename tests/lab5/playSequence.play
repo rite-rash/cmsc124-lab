@@ -1,0 +1,5 @@
+stream(playSequence(["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"], 1));  // expect: rest
+stream(playSequence(["C4", 64, "G4", rest, 72], 1)); // expect: rest
+
+//cannon in d yey
+stream playSequence(["F#5", "E5", "D5", "C#5", "B4", "A4", "B4", "C#5", "D5", "C#5", "B4", "A4", "G4", "F#4", "G4", "A4", rest, "D5", "F#5", "A5", "G5", "F#5", "E5", "F#5", "D5", "A5", "G5", "F#5", "E5", "D5", "C#5", "B4", "A4", rest], 1); // expect: rest

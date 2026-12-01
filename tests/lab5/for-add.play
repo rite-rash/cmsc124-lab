@@ -1,0 +1,18 @@
+for (track i = 0; i < 3; i = i + 1) {
+    stream(i);          // expect: 0
+                        // expect: 1
+                        // expect: 2
+}
+
+track total = 0;
+for (track n = 1; n <= 4; n = n + 1) {
+    total = total + n;
+}
+stream(total);          // expect: 10
+
+for (track k = 0; k <= 6; k = k + 2) {
+    stream(k);          // expect: 0
+                        // expect: 2
+                        // expect: 4
+                        // expect: 6
+}

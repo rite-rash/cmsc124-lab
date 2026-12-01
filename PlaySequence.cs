@@ -7,6 +7,8 @@ namespace Ck
 {
     public class PlaySequence : ICallable
     {
+        private const double DurationMultiplier = 0.25; // duration per note so duration 1 is 1/4 sec
+
         public int ParamsCount()=> 2; // playSequence(notesArray, seconds)
 
         public object? Call(Evaluator evaluator, List<object?> args)
@@ -21,7 +23,7 @@ namespace Ck
             double durationSeconds;
             if (args[1] is int dInt)
             {
-                durationSeconds = dInt;
+                durationSeconds = dInt * DurationMultiplier;
             }
             else
             {

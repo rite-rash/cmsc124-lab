@@ -46,11 +46,12 @@ namespace Ck
                 throw new RuntimeError(expr.Paren, "Can only call functions.");
             }
             //check for arity
-            if (args.Count != function.ParamsCount())
+            //allow opt 3 
+            if (args.Count < function.ParamsCount())
             {
                 throw new RuntimeError(
                     expr.Paren,
-                    $"Expected {function.ParamsCount()} arguments but got {args.Count}."
+                    $"Expected at least {function.ParamsCount()} arguments but got {args.Count}."
                 );
             }
 

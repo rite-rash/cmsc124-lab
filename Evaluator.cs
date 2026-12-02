@@ -29,6 +29,7 @@ namespace Ck
             Globals.define("sixteenth", 125);
 
             // global native functions
+            Globals.define("clock", new Clock());
             Globals.define("playNote", new PlayNote());
             Globals.define("playSequence", new PlaySequence());
             Globals.define("bpm", new BpmFunction());

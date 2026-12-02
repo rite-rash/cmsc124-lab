@@ -167,7 +167,10 @@ namespace Ck
             int midi = NoteHelper.ParseNoteOrMidi(args[0], "transpose");
 
             // add semitones and verify the result is still within 0-127
-            return NoteHelper.ValidateMidi(midi + semitones);
+            int result = NoteHelper.ValidateMidi(midi + semitones);
+
+            // return in the SAME format as the input
+            return args[0] is string ? NoteHelper.MidiToNote(result) : result;
         }
     }
 
@@ -195,8 +198,9 @@ namespace Ck
             // convert the 1st argument into a MIDI int
             int midi = NoteHelper.ParseNoteOrMidi(args[0], "octave");
 
-            // add (shift * 12) semitones and verify the result is still within 0-127
-            return NoteHelper.ValidateMidi(midi + (shift * 12));
+            int result = NoteHelper.ValidateMidi(midi + (shift * 12));
+
+            return args[0] is string ? NoteHelper.MidiToNote(result) : result;
         }
     }
 

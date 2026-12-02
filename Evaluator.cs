@@ -19,8 +19,19 @@ namespace Ck
         public Evaluator()
         {
             _environment = Globals;
+
+            // global vars
+            // note duration in milliseconds, for use in playNote() and playSequence()
+            Globals.define("whole", 2000);
+            Globals.define("half", 1000);
+            Globals.define("quarter", 500);
+            Globals.define("eighth", 250);
+            Globals.define("sixteenth", 125);
+
+            // global native functions
             Globals.define("playNote", new PlayNote());
             Globals.define("playSequence", new PlaySequence());
+            Globals.define("bpm", new BpmFunction());
             Globals.define("note", new NoteFunction());
             Globals.define("midi", new MidiFunction());
             Globals.define("transpose", new TransposeFunction());

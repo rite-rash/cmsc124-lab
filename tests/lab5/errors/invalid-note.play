@@ -1,0 +1,1 @@
+stream(midi("H4")); // expect runtime error: Invalid note pitch: 'H' in 'H4'.

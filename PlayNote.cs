@@ -14,7 +14,7 @@ namespace Ck
             double durationSeconds;
             if (args[1] is int dInt) //check if obj is int, if so create dInt and store there
             {
-                durationSeconds = dInt;
+                durationSeconds = dInt / 1000.0 * WavHelper.TempoMultiplier; // convert ms to seconds and apply time signature multiplier
             }
             else
             {

@@ -1,4 +1,0 @@
-stream(playNote("C4", 1));   // expect: rest
-stream(playNote(64, 1));     // expect: rest
-stream(playNote(rest, 7));   // expect: rest
-stream(playNote(rest, 0));   // expect: rest

@@ -1,0 +1,5 @@
+album function1() {
+    release sixseven;
+}
+
+function1(); // expect runtime error: Undefined variable 'sixseven'.

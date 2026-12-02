@@ -4,11 +4,21 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
+using System.Runtime.InteropServices;
 
 namespace Ck
 {
     public static class WavHelper
     {
+
+        // ===================== speed multiplier =================== //
+        public static double TempoMultiplier { get; set; } = 1.0;
+
+        // ===================== WAV FILE CREATION =================== //
+
+        [DllImport("winmm.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        private static extern bool PlaySound(string pszSound, IntPtr hmod, uint fdwSound);
+
         public static void WriteWav(string outputFilePath, double frequencyInHz, double durationInSeconds, double volumeScale = 0.5)
         {
             const int sampleRateHz = 44100;
@@ -17,6 +27,7 @@ namespace Ck
             const short pcmFormatCode = 1;      // 1 for uncompressed PCM .wav since other is for diff formats like mp3
             const int fmtChunkByteSize = 16;    // standard PCM fmt subchunk size
             const int remainingHeaderBytes = 36; // 44 total header bytes - 8 bytes for RIFF+size
+            
 
             int bytesPerSampleFrame = channelCount * (bitsPerSample / 8); // 2 bytes per sample
             int bytesPerSecond = sampleRateHz * bytesPerSampleFrame;      // 88,200 bytes/sec
@@ -71,12 +82,15 @@ namespace Ck
             };
 
             // pick the builtin CLI audio player for corr OS which takes file path in the terminal and outputs
-            // sound directly to audio driver
+            // sound directly to audio driver, disregarding the need for powershell to start up
+            // makes it faster
             if (OperatingSystem.IsWindows())
             {
-                startInfo.FileName = "powershell"; // tool to use
-                startInfo.Arguments = $"-c (New-Object Media.SoundPlayer '{filePath}').PlaySync()"; // file to play
+                // SND_FILENAME (0x00020000) | SND_SYNC (0x0000) — plays synchronously in-process with ZERO startup lag!
+                PlaySound(filePath, IntPtr.Zero, 0x00020000);
+                return;
             }
+
             else if (OperatingSystem.IsMacOS())
             {
                 startInfo.FileName = "afplay";

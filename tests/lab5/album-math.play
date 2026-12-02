@@ -1,0 +1,16 @@
+album add(a, b) {
+    release a + b;
+}
+
+album subtract(a, b) {
+    release a - b;
+}
+
+album multiply(a, b) {
+    release a * b;
+}
+
+stream(add(3, 4));          // expect: 7
+stream(subtract(10, 4));    // expect: 6
+stream(multiply(6, 7));     // expect: 42
+stream(add(multiply(2, 3), subtract(10, 5))); // expect: 11

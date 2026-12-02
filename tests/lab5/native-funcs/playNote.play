@@ -1,0 +1,4 @@
+stream(playNote("C4", quarter));  // expect: rest
+stream(playNote(64, quarter));    // expect: rest
+stream(playNote(rest, half));     // expect: rest
+stream(playNote(rest, 0));        // expect: rest

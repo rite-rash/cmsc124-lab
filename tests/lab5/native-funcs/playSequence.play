@@ -1,7 +1,5 @@
-stream(playSequence(["C4", 64, "G4", rest, 72], 1, "note")); // expect: Playing: C4
+playSequence(["C4", 64, "G4", rest, 72], quarter, "note"); // expect: Playing: C4
                                                      // expect: Playing: E4
                                                      // expect: Playing: G4
                                                      // expect: Playing: rest
                                                      // expect: Playing: C5
-                                                     // expect: rest
-

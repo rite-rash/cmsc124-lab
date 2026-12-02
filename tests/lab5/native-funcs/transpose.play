@@ -1,0 +1,26 @@
+// test: shifting MIDI integers by semitones
+stream(transpose(60, 1));               // expect: 61
+stream(transpose(61, -1));              // expect: 60
+stream(transpose(60, 0));               // expect: 60
+
+// test: shifting note strings
+stream(transpose("C4", 1));             // expect: C#4
+stream(transpose("C4", 2));             // expect: D4
+stream(transpose("C4", -1));            // expect: B3
+
+// original seq
+stream("original");                                 // expect: original
+playSequence(["C4", "E4", "G4"], quarter, "note");  // expect: Playing: C4
+                                                    // expect: Playing: E4
+                                                    // expect: Playing: G4
+
+// transposed up +1 semitone (C# major)
+stream("transposed to C# major");                   // expect: transposed to C# major
+playSequence([
+    transpose("C4", 1),
+    transpose("E4", 1),
+    transpose("G4", 1)
+], quarter, "midi");                                // expect: Playing: 61
+                                                    // expect: Playing: 65
+                                                    // expect: Playing: 68
+

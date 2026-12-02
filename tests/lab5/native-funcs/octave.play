@@ -1,0 +1,26 @@
+// test: shifting MIDI integers by octaves
+stream(octave(60, 1));                  // expect: 72
+stream(octave(72, -1));                 // expect: 60
+stream(octave(60, 0));                  // expect: 60
+
+// test: shifting note strings and rest
+stream(octave("C4", 1));                // expect: C5
+stream(octave(rest, 2));                // expect: rest
+stream(octave("C4", -1));               // expect: C3
+
+
+// original seq
+stream("original");                                 // expect: original
+playSequence(["C4", "E4", "G4"], quarter, "midi");  // expect: Playing: 60
+                                                    // expect: Playing: 64
+                                                    // expect: Playing: 67
+
+// transposed up +2 semitones (D major)
+stream("transposed to D major");                    // expect: transposed to D major
+playSequence([
+    transpose("C4", 2),
+    transpose("E4", 2),
+    transpose("G4", 2)
+], quarter, "midi");                                // expect: Playing: 62
+                                                    // expect: Playing: 66
+                                                    // expect: Playing: 69

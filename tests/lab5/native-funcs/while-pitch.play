@@ -5,7 +5,7 @@ while (step <= 2) {
     stream(note(n));    // expect: C4
                         // expect: D4
                         // expect: E4
-    playNote(n, 1);
+    playNote(n, quarter);
 
     if (step == 2 solo step == 6) {
         n = n + 1;      // half step(no black key between)

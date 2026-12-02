@@ -5,9 +5,17 @@ using System.Threading; // for Sleep on rest
 
 namespace Ck
 {
+
+    // language globals for note duration in milliseconds, for use in playNote() and playSequence()
+    // defined already in evaluator.cs
+    // ("whole", 2000);
+    // ("half", 1000);
+    // ("quarter", 500);
+    // ("eighth", 250);
+    // ("sixteenth", 125);
     public class PlaySequence : ICallable
     {
-        private const double DurationMultiplier = 0.25;
+        private const double DurationMultiplier = 0.001; // in ms
 
         public int ParamsCount()=> 2; // playSequence(notesArray, seconds)
 
@@ -41,7 +49,8 @@ namespace Ck
             double durationSeconds;
             if (args[1] is int dInt)
             {
-                durationSeconds = dInt * DurationMultiplier;
+                durationSeconds = dInt / 1000.0 * WavHelper.TempoMultiplier; // convert ms to seconds and apply speed multiplier
+
             }
             else
             {

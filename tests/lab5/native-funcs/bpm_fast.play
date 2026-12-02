@@ -1,0 +1,23 @@
+
+//jingle bellsss
+
+bpm(240);
+playSequence(["E4", "E4", "E4", "E4", "E4", "E4", "E4", "G4", "C4", "D4", "E4", "F4", "F4", "F4", "F4", "F4", "E4", "E4", "E4", "E4"], quarter, "midi"); // expect: Playing: E4
+                                                                                                                                                 // expect: Playing: E4
+                                                                                                                                                 // expect: Playing: E4
+                                                                                                                                                 // expect: Playing: E4
+                                                                                                                                                 // expect: Playing: E4
+                                                                                                                                                 // expect: Playing: E4
+                                                                                                                                                 // expect: Playing: E4
+                                                                                                                                                 // expect: Playing: G4
+                                                                                                                                                 // expect: Playing: C4
+                                                                                                                                                 // expect: Playing: D4
+                                                                                                                                                 // expect: Playing: E4
+                                                                                                                                                 // expect: Playing: F4
+                                                                                                                                                 // expect: Playing: F4
+                                                                                                                                                 // expect: Playing: F4
+                                                                                                                                                 // expect: Playing: F4
+                                                                                                                                                 // expect: Playing: E4
+                                                                                                                                                 // expect: Playing: E4
+                                                                                                                                                 // expect: Playing: E4
+                                                                                                                                                 // expect: Playing: E4

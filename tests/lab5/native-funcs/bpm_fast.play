@@ -2,4 +2,4 @@
 //jingle bellsss
 
 bpm(240);
-playSequence(["E4", "E4", "E4", rest, "E4", "E4", "E4", rest, "E4", "G4", "C4", "D4", "E4"], quarter);
+playSequence(["E4", "E4", "E4", rest, "E4", "E4", "E4", rest, "E4", "G4", "C4", "D4", "E4"], half); // expect nothing

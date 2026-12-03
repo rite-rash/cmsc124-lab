@@ -1,10 +1,11 @@
 
 
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
-using System.Text;
 using System.Runtime.InteropServices;
+using System.Text;
 
 namespace Ck
 {
@@ -101,10 +102,19 @@ namespace Ck
                 startInfo.FileName = "aplay";
                 startInfo.Arguments = $"\"{filePath}\"";
             }
+            else {
+                return; // unsupported OS, do nothing, for CI flow tests
+            }
 
+            try{
             // wait until the note finishes before playing next one since Process.Start runs asynchronously by default
             using var process = Process.Start(startInfo);
             process?.WaitForExit();
+            }
+            catch (Win32Exception)
+            {
+                // don't bother playing if the OS doesn't have a builtin audio player, just skip it
+            }
         }
     }
 }

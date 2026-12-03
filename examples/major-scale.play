@@ -6,7 +6,7 @@ album majorScale(root) {
 
     while (step <= 7) {
         stream(note(n));
-        playNote(n, 1);
+        playNote(n, quarter);
 
         if (step == 2 solo step == 6) {
             n = n + 1;      // half step(mi->fa, ti->do)

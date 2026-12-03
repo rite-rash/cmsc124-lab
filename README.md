@@ -265,10 +265,10 @@ Pre-defined integer millisecond values calibrated to the default **120 BPM** tem
 #### Example usage
 ```soundwave
 bpm(60);
-playSequence(["C4", "C4", "G4", "G4", "A4", "A4", "G4"], quarter, "midi");
+playSequence(["C4", "C4", "G4", "G4", "A4", "A4", "G4"], half, "midi");
 
-bpm(240);
-playSequence(["E4", "E4", "E4", "E4", "E4", "E4", "E4", "G4", "C4", "D4", "E4", "F4", "F4", "F4", "F4", "F4", "E4", "E4", "E4", "E4"], quarter);
+bpm(500);
+playSequence(["E4", "E4", "E4", rest, "E4", "E4", "E4", rest, "E4", "G4", "C4", "D4", "E4", rest, "F4", "F4", "F4", "F4", "F4", "E4", "E4", "E4", "E4"], half);
 ```
 
 

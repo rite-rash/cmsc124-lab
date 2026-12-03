@@ -1,0 +1,4 @@
+album forever() {
+  forever();   // expect runtime error: Stack overflow.
+}
+forever();

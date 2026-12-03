@@ -1,0 +1,10 @@
+album find(limit) {
+  for (track i = 1; i < 100; i = i + 1) {
+    for (track j = 1; j < 100; j = j + 1) {
+      if (i * j > limit) release i * 1000 + j;
+    }
+  }
+  release rest;
+}
+stream find(50);      // expect: 1051
+stream find(20000);   // expect: rest

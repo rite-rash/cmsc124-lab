@@ -1,0 +1,1 @@
+rest();   // expect runtime error: Can only call albums.

@@ -45,7 +45,6 @@ Exit code 0 means the program ran with no errors. See [Errors and diagnostics](#
 | `track` | variable declaration | implemented |
 | `stream` | output statement | implemented |
 | `album` | function definition | implemented  |
-| `repeat` | loop | implemented |
 | `live` | boolean true | implemented |
 | `mute` | boolean false | implemented |
 | `rest` | nil | implemented |

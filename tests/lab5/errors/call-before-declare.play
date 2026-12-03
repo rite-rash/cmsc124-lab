@@ -1,2 +1,2 @@
-stream later();   // expect Runtime error: Undefined variable 'later'.
+stream later();   // expect runtime error: Undefined variable 'later'.
 album later() { release 1; }

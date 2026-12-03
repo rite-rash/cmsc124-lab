@@ -2,4 +2,4 @@ album add(a, b) {
     release a + b;
 }
 
-add(1); // expect runtime error: Expected at least 2 arguments but got 1.
+add(1); // expect runtime error: Expected 2 arguments but got 1.

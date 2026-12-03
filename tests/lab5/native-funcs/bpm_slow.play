@@ -1,10 +1,10 @@
 
 // twinkle twinklee
 bpm(60);
-playSequence(["C4", "C4", "G4", "G4", "A4", "A4", "G4"], quarter, "midi"); // expect: Playing: C4
-                                                                           // expect: Playing: C4
-                                                                           // expect: Playing: G4
-                                                                           // expect: Playing: G4
-                                                                           // expect: Playing: A4
-                                                                           // expect: Playing: A4
-                                                                           // expect: Playing: G4
+playSequence(["C4", "C4", "G4", "G4", "A4", "A4", "G4"], quarter, "midi"); // expect: Playing: 60
+                                                                           // expect: Playing: 60
+                                                                           // expect: Playing: 67
+                                                                           // expect: Playing: 67
+                                                                           // expect: Playing: 69
+                                                                           // expect: Playing: 69
+                                                                           // expect: Playing: 67

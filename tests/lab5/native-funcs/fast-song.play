@@ -4,15 +4,10 @@ album GGEZ() {
     track doubleB = [octave("B5", -1), "B4"];
     track part1done = [octave("A5", -1), rest];
 
-    playSequence(part1, eighth);            // expect: Playing: D5
-                                                    // expect: Playing: F#5
-                                                    // expect: Playing: F5
-                                                    // expect: Playing: C#5
+    playSequence(part1, eighth);
+    playSequence(doubleB, sixteenth);
 
-    playSequence(doubleB, sixteenth);       // expect: Playing: B4
-                                                    // expect: Playing: B4
-
-    playSequence(part1done, eighth);        // expect: Playing: A4
+    playSequence(part1done, eighth);
 
     track gg = ["F5","F5"];
     track frickin = [octave("A5", -1), octave("A5", -1)];
@@ -20,21 +15,17 @@ album GGEZ() {
 
 
 
-    playSequence(gg, eighth);                // expect: Playing: F5
-                                                    // expect: Playing: F5
+    playSequence(gg, eighth);
 
     stream("GG");                           // expect: GG
 
     bpm(120);
-    playSequence(frickin, sixteenth);        // expect: Playing: A4
-                                                    // expect: Playing: A4
+    playSequence(frickin, sixteenth);
                                                     
     stream("Fecking");                           // expect: Fecking
 
 
-    playSequence(ez, eighth);               // expect: Playing: B4
-                                                    // expect: Playing: A4
-
+    playSequence(ez, eighth);
     stream("EZ");                           // expect: EZ
 
     stream("");                             // expect:

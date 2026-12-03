@@ -1,0 +1,4 @@
+album forever() {
+  forever();   // expect runtime error: Maximum recursion depth exceeded.
+}
+forever();

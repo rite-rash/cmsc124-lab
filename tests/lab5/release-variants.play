@@ -1,0 +1,8 @@
+album a() { release; }
+album b() { }
+album c() { release 1; stream 2; }
+album d() { if (live) { release "early"; } release "late"; }
+stream a();   // expect: rest
+stream b();   // expect: rest
+stream c();   // expect: 1
+stream d();   // expect: early

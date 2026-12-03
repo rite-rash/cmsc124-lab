@@ -39,6 +39,8 @@ namespace Ck
             Globals.define("octave", new OctaveFunction());
         }
 
+        private int _callDepth = 0;     // for stack overflow prevention
+
         private object? evalCall(Call expr)
         {
             //search for Icallable object which is the native func
@@ -55,19 +57,24 @@ namespace Ck
             ICallable? function = callee as ICallable;
             if (function == null)
             {
-                throw new RuntimeError(expr.Paren, "Can only call functions.");
+                throw new RuntimeError(expr.Paren, "Can only call albums.");
             }
             //check for arity
             //allow opt 3 
-            if (args.Count < function.ParamsCount())
+            if (function.ParamsCount() != -1 && args.Count != function.ParamsCount())
             {
                 throw new RuntimeError(
                     expr.Paren,
-                    $"Expected at least {function.ParamsCount()} arguments but got {args.Count}."
+                    $"Expected {function.ParamsCount()} arguments but got {args.Count}."
                 );
             }
-
             //run func and return result- hanlde NativeError into RuntimeError so line numbers are reported
+
+            if (++_callDepth > 500)
+            {
+                _callDepth--;
+                throw new RuntimeError(expr.Paren, "Maximum recursion depth exceeded.");    // prevents overflow, but still allows for recursion
+            }
             try
             {
                 return function.Call(this, args);
@@ -77,6 +84,10 @@ namespace Ck
                 //since funcs calls are not symbols that can be attached on call nodes and given all func calls have closing paren
                 //use that to detect line for reporting errorz
                 throw new RuntimeError(expr.Paren, e.Message);
+            }
+            finally
+            {
+                _callDepth--;
             }
         }
 

@@ -1,4 +1,4 @@
 track d = clock();
-stream d >= 0);                       // expect: live
+stream (d >= 0);                       // expect: live
 stream(clock() - d >= 0);               // expect: live
 stream((d - d) == 0);                   // expect: live

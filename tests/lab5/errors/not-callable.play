@@ -1,2 +1,2 @@
 track noteVal = 60;
-noteVal(); // expect runtime error: Can only call functions.
+noteVal(); // expect runtime error: Can only call albums.

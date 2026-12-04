@@ -7,6 +7,11 @@ album majorScale(root) {
     while (step <= 7) {
         stream(note(n));
         playNote(n, quarter);
+<<<<<<< HEAD
+        // a design decision why print mode exists for playSequence, not in playNote
+        // the user can manually decide if each note is to be printed
+=======
+>>>>>>> b890eec2258ab8626999974f96491d4c35b56438
 
         if (step == 2 solo step == 6) {
             n = n + 1;      // half step(mi->fa, ti->do)

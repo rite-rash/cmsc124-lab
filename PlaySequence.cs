@@ -17,7 +17,7 @@ namespace Ck
     {
         private const double DurationMultiplier = 0.001; // in ms
 
-        public int ParamsCount()=> 2; // playSequence(notesArray, seconds)
+        public int ParamsCount()=> -1; // playSequence(notesArray, seconds), -1 so it can accept optional 3rd arg for print mode
 
         // prints a note or rest while the sequence plays
         // mode: "midi" -> 60, "note" -> C4
@@ -39,6 +39,12 @@ namespace Ck
 
         public object? Call(Evaluator evaluator, List<object?> args)
         {
+            // first check how many args we have
+            if (args.Count < 2 || args.Count > 3)
+            {
+                throw new NativeError($"playSequence() expects 2 or 3 arguments, got {args.Count}.");
+            }
+
             // make sure first arg is a list from an array literal
             if (args[0] is not List<object?> sequence)
             {

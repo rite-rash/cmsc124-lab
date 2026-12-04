@@ -1,0 +1,41 @@
+album GGEZ() {
+
+    track part1 = ["D5", "F#5", "F5", "C#5"];
+    track doubleB = [octave("B5", -1), "B4"];
+    track part1done = [octave("A5", -1), rest];
+
+    playSequence(part1, eighth);
+    playSequence(doubleB, sixteenth);
+
+    playSequence(part1done, eighth);
+
+    track gg = ["F5","F5"];
+    track frickin = [octave("A5", -1), octave("A5", -1)];
+    track ez = [octave("B5", -1),"A4"];
+
+
+
+    playSequence(gg, eighth);
+
+    stream("GG");                           // expect: GG
+
+    bpm(120);
+    playSequence(frickin, sixteenth);
+                                                    
+    stream("Fecking");                           // expect: Fecking
+
+
+    playSequence(ez, eighth);
+    stream("EZ");                           // expect: EZ
+
+    stream("");                             // expect:
+
+    playNote(rest, eighth);
+
+    stream("Hey! Don't say that >:(");
+
+}
+
+
+bpm(150);
+GGEZ();                                     // expect: Hey! Don't say that >:(

@@ -1,5 +1,12 @@
 //cannon in d yey
+<<<<<<< HEAD
 bpm(100);
+=======
+<<<<<<< HEAD
+bpm(100);
+=======
+>>>>>>> b890eec2258ab8626999974f96491d4c35b56438
+>>>>>>> f7449edc99f67a9d4e118e823f03a71663517dce
 stream playSequence(["F#5", "E5", "D5", "C#5", "B4", "A4", "B4", "C#5", "D5", "C#5", "B4", "A4", "G4", "F#4", "G4", "A4", rest, "D5", "F#5", "A5", "G5", "F#5", "E5", "F#5", "D5", "A5", "G5", "F#5", "E5", "D5", "C#5", "B4", "A4", rest], quarter, "note"); // expect: Playing: F#5
                                                                                                                                                                                                                                                 // expect: Playing: E5
                                                                                                                                                                                                                                                 // expect: Playing: D5

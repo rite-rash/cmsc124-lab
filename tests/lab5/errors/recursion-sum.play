@@ -1,0 +1,6 @@
+album sum(n) {
+  if (n == 0) release 0;
+  release n + sum(n - 1);
+}
+stream sum(100);    // expect: 5050
+stream sum(1000);   // expect runtime error: Maximum recursion depth exceeded.
